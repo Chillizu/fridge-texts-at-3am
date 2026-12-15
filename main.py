@@ -5,6 +5,7 @@ LINE = "Know what I need at 3am? Closure. Preferably emotional, but the door wil
 
 out_dir = "/output"
 # The grader reads /output as another user, so keep it world-readable.
+os.umask(0o022)
 os.makedirs(out_dir, mode=0o755, exist_ok=True)
 os.chmod(out_dir, 0o755)
 # Write exact UTF-8 text with no trailing newline.
